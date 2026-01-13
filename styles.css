@@ -1,0 +1,517 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: 
+        linear-gradient(90deg, #FFE5E5 0%, #FFD4B3 30%, #FFC299 60%, #FFB380 85%, #FFAA70 100%),
+        /* Light reflections overlay */
+        radial-gradient(ellipse at 40% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 65% 35%, rgba(255, 240, 200, 0.2) 0%, transparent 45%),
+        radial-gradient(ellipse at 75% 60%, rgba(255, 250, 220, 0.15) 0%, transparent 40%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Enhanced background with field/outdoor elements and light reflections */
+.container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        /* Blurred field/grass in background */
+        radial-gradient(ellipse at 70% 80%, rgba(200, 220, 150, 0.35) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(180, 200, 130, 0.3) 0%, transparent 45%),
+        radial-gradient(ellipse at 75% 90%, rgba(220, 240, 170, 0.25) 0%, transparent 40%),
+        /* Warm sunlight glow - more prominent */
+        radial-gradient(ellipse at 60% 25%, rgba(255, 245, 210, 0.5) 0%, transparent 65%),
+        radial-gradient(ellipse at 50% 15%, rgba(255, 255, 240, 0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 40%, rgba(255, 235, 190, 0.3) 0%, transparent 50%),
+        /* Additional light reflections */
+        radial-gradient(ellipse at 30% 40%, rgba(255, 250, 230, 0.2) 0%, transparent 45%),
+        radial-gradient(ellipse at 55% 65%, rgba(255, 240, 210, 0.25) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Film grain texture overlay */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.08"/></svg>');
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Starburst styles */
+.starbursts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: white;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity: 0.95;
+    animation: twinkle 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.9)) 
+            drop-shadow(0 0 12px rgba(255, 255, 255, 0.5));
+}
+
+.star-1 { top: 12%; left: 8%; animation-delay: 0s; }
+.star-2 { top: 22%; left: 18%; animation-delay: 0.2s; }
+.star-3 { top: 32%; left: 12%; animation-delay: 0.4s; }
+.star-4 { top: 42%; left: 22%; animation-delay: 0.6s; }
+.star-5 { top: 52%; left: 15%; animation-delay: 0.8s; }
+.star-6 { top: 62%; left: 28%; animation-delay: 1s; }
+.star-7 { top: 18%; left: 48%; animation-delay: 1.2s; }
+.star-8 { top: 38%; left: 58%; animation-delay: 1.4s; }
+.star-9 { top: 58%; left: 52%; animation-delay: 1.6s; }
+.star-10 { top: 28%; left: 68%; animation-delay: 1.8s; }
+.star-11 { top: 48%; left: 72%; animation-delay: 2s; }
+.star-12 { top: 68%; left: 78%; animation-delay: 2.2s; }
+.star-13 { top: 8%; left: 38%; animation-delay: 2.4s; }
+.star-14 { top: 78%; left: 42%; animation-delay: 2.6s; }
+.star-15 { top: 3%; left: 78%; animation-delay: 2.8s; }
+.star-16 { top: 15%; left: 35%; animation-delay: 0.1s; }
+.star-17 { top: 45%; left: 5%; animation-delay: 0.5s; }
+.star-18 { top: 72%; left: 35%; animation-delay: 1.3s; }
+.star-19 { top: 25%; left: 65%; animation-delay: 1.7s; }
+.star-20 { top: 55%; left: 85%; animation-delay: 2.1s; }
+.star-21 { top: 8%; left: 55%; animation-delay: 0.3s; }
+.star-22 { top: 35%; left: 28%; animation-delay: 0.7s; }
+.star-23 { top: 65%; left: 12%; animation-delay: 1.1s; }
+.star-24 { top: 42%; left: 68%; animation-delay: 1.5s; }
+.star-25 { top: 18%; left: 85%; animation-delay: 1.9s; }
+.star-26 { top: 78%; left: 22%; animation-delay: 2.3s; }
+.star-27 { top: 52%; left: 42%; animation-delay: 0.6s; }
+.star-28 { top: 88%; left: 58%; animation-delay: 1.4s; }
+.star-29 { top: 12%; left: 25%; animation-delay: 2.0s; }
+.star-30 { top: 48%; left: 78%; animation-delay: 2.6s; }
+
+.star-image-1 { top: 18%; right: 12%; animation-delay: 0.3s; }
+.star-image-2 { top: 38%; right: 18%; animation-delay: 0.7s; }
+.star-image-3 { top: 58%; right: 22%; animation-delay: 1.1s; }
+.star-image-4 { top: 25%; right: 8%; animation-delay: 0.5s; }
+.star-image-5 { top: 48%; right: 15%; animation-delay: 0.9s; }
+.star-image-6 { top: 12%; right: 20%; animation-delay: 1.3s; }
+.star-image-7 { top: 32%; right: 5%; animation-delay: 0.2s; }
+.star-image-8 { top: 52%; right: 10%; animation-delay: 0.8s; }
+.star-image-9 { top: 68%; right: 25%; animation-delay: 1.4s; }
+.star-image-10 { top: 42%; right: 30%; animation-delay: 0.6s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Content layout */
+.content {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    padding: 60px 80px;
+}
+
+/* Left Section */
+.left-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 4;
+}
+
+.main-title {
+    font-size: 140px;
+    font-weight: 400;
+    color: white;
+    line-height: 0.85;
+    margin-bottom: 60px;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.8),
+                 0 0 80px rgba(255, 255, 255, 0.6),
+                 0 0 120px rgba(255, 255, 255, 0.4),
+                 0 0 160px rgba(255, 255, 255, 0.3);
+    font-family: 'Brush Script MT', 'Lucida Handwriting', 'Georgia', cursive;
+    font-style: italic;
+    letter-spacing: 3px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+.title-line {
+    display: block;
+}
+
+.title-line:first-child {
+    margin-bottom: -15px;
+    display: block;
+}
+
+.title-line:last-child {
+    margin-left: 40px;
+    display: block;
+}
+
+.buttons-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.btn {
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Shrikhand', cursive;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    /* Liquid Glass base */
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+        0 0 40px rgba(255, 255, 255, 0.3);
+}
+
+/* Glass reflection effect */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.3) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s;
+    opacity: 0;
+}
+
+.btn:hover::before {
+    opacity: 1;
+    animation: shine 1.5s ease-in-out;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.btn-primary {
+    padding: 20px 48px;
+    font-size: 20px;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 200, 220, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 8px 32px rgba(255, 200, 220, 0.4),
+        0 0 60px rgba(255, 200, 220, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:hover {
+    background: rgba(255, 210, 230, 0.45);
+    transform: translateY(-3px);
+    box-shadow: 
+        0 12px 40px rgba(255, 200, 220, 0.5),
+        0 0 80px rgba(255, 200, 220, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-donate {
+    padding: 16px 36px;
+    font-size: 17px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 150, 180, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 
+        0 8px 32px rgba(255, 150, 180, 0.4),
+        0 0 60px rgba(255, 150, 180, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-donate:hover {
+    background: rgba(255, 160, 190, 0.45);
+    transform: translateY(-3px);
+    box-shadow: 
+        0 12px 40px rgba(255, 150, 180, 0.5),
+        0 0 80px rgba(255, 150, 180, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.heart-icon {
+    color: white;
+    font-size: 18px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.presets-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 212, 179, 0.4) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 40px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.presets-text {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 15px;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Right Section */
+.right-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 4;
+}
+
+.image-container {
+    position: relative;
+    width: 500px;
+    height: 600px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.blurred-image {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    filter: blur(25px);
+    background: 
+        /* Base warm gradient */
+        linear-gradient(135deg, rgba(255, 200, 180, 0.6) 0%, rgba(255, 180, 150, 0.7) 50%, rgba(255, 160, 120, 0.8) 100%),
+        /* Blurred field background */
+        radial-gradient(ellipse at 50% 100%, rgba(180, 200, 140, 0.4) 0%, transparent 70%),
+        radial-gradient(ellipse at 60% 95%, rgba(200, 220, 160, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 40% 90%, rgba(160, 180, 120, 0.35) 0%, transparent 65%),
+        /* Light reflections on image */
+        radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.25) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 40%, rgba(255, 240, 200, 0.3) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 30%, rgba(255, 250, 230, 0.2) 0%, transparent 40%),
+        radial-gradient(ellipse at 65% 15%, rgba(255, 255, 255, 0.2) 0%, transparent 35%);
+}
+
+/* Woman's silhouette/profile */
+.blurred-image::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 10%;
+    width: 250px;
+    height: 500px;
+    background: 
+        /* Floral crown - small white flowers */
+        radial-gradient(circle at 48% 8%, rgba(255, 255, 255, 0.6) 0%, transparent 6%),
+        radial-gradient(circle at 52% 8%, rgba(255, 255, 255, 0.6) 0%, transparent 6%),
+        radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.6) 0%, transparent 6%),
+        radial-gradient(circle at 45% 10%, rgba(255, 255, 255, 0.5) 0%, transparent 5%),
+        radial-gradient(circle at 55% 10%, rgba(255, 255, 255, 0.5) 0%, transparent 5%),
+        /* Head with floral crown base */
+        radial-gradient(ellipse at 50% 12%, rgba(255, 240, 220, 0.6) 0%, rgba(255, 220, 200, 0.5) 25%, transparent 45%),
+        /* Face profile - more visible */
+        radial-gradient(ellipse at 38% 22%, rgba(255, 230, 210, 0.7) 0%, rgba(255, 210, 190, 0.6) 35%, transparent 55%),
+        /* Long wavy reddish-brown hair */
+        radial-gradient(ellipse at 32% 35%, rgba(180, 140, 120, 0.6) 0%, rgba(160, 120, 100, 0.5) 45%, transparent 75%),
+        radial-gradient(ellipse at 42% 45%, rgba(190, 150, 130, 0.6) 0%, transparent 65%),
+        radial-gradient(ellipse at 28% 55%, rgba(180, 140, 120, 0.5) 0%, transparent 70%),
+        radial-gradient(ellipse at 35% 65%, rgba(170, 130, 110, 0.5) 0%, transparent 68%),
+        /* Shoulder/chest area */
+        radial-gradient(ellipse at 48% 68%, rgba(255, 240, 230, 0.6) 0%, rgba(255, 220, 210, 0.5) 40%, transparent 65%),
+        /* Off-shoulder light garment */
+        radial-gradient(ellipse at 52% 72%, rgba(255, 250, 245, 0.5) 0%, transparent 55%);
+    filter: blur(18px);
+    transform: scale(1.15);
+}
+
+/* Additional hair details and background field */
+.blurred-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        /* More hair texture */
+        radial-gradient(ellipse at 25% 40%, rgba(170, 130, 110, 0.4) 0%, transparent 55%),
+        radial-gradient(ellipse at 30% 60%, rgba(180, 140, 120, 0.35) 0%, transparent 60%),
+        /* Blurred field/grass background */
+        radial-gradient(ellipse at 60% 85%, rgba(180, 200, 150, 0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(200, 220, 160, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 90%, rgba(160, 180, 140, 0.4) 0%, transparent 65%),
+        /* Warm sunlight on field */
+        radial-gradient(ellipse at 55% 75%, rgba(255, 240, 200, 0.3) 0%, transparent 50%);
+    filter: blur(22px);
+}
+
+/* Bottom Controls */
+.bottom-controls {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    background: rgba(100, 100, 100, 0.8);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+    background: rgba(100, 100, 100, 1);
+    transform: translateY(-2px);
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.icon-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+}
+
+.contact-btn {
+    background: rgba(255, 180, 140, 0.95);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.contact-btn:hover {
+    background: rgba(255, 190, 150, 1);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .content {
+        flex-direction: column;
+        padding: 40px;
+    }
+    
+    .main-title {
+        font-size: 80px;
+        margin-bottom: 40px;
+    }
+    
+    .right-section {
+        margin-top: 40px;
+    }
+    
+    .image-container {
+        width: 400px;
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 60px;
+    }
+    
+    .image-container {
+        width: 300px;
+        height: 400px;
+    }
+    
+    .presets-circle {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .presets-text {
+        font-size: 14px;
+    }
+    
+    .bottom-controls {
+        flex-wrap: wrap;
+        bottom: 20px;
+        right: 20px;
+    }
+}
